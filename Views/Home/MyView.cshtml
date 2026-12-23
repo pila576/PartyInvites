@@ -1,0 +1,100 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New Year's Eve party</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 32px 20px;
+            background: #1d1640;
+            color: #f6f3ff;
+            font-family: Figtree, "Segoe UI", sans-serif;
+            text-align: center;
+        }
+
+        /* Clock showing five minutes to midnight */
+        .clock {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 32px;
+            border: 6px solid #f2c66d;
+            border-radius: 50%;
+        }
+
+        .clock::before {
+            content: "12";
+            position: absolute;
+            top: 8px;
+            left: 0;
+            width: 100%;
+            color: #f2c66d;
+            font: 700 22px Fraunces, Georgia, serif;
+        }
+
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: calc(50% - 3px);
+            width: 6px;
+            border-radius: 3px;
+            transform-origin: bottom center;
+        }
+
+        .hour { height: 42px; background: #f6f3ff; transform: rotate(-2.5deg); }
+        .minute { height: 62px; background: #ff6f91; transform: rotate(-30deg); }
+
+        h1 {
+            font: 700 clamp(2.5rem, 8vw, 5rem)/1.05 Fraunces, Georgia, serif;
+            margin: 12px 0 20px;
+        }
+
+        p {
+            max-width: 34rem;
+            margin: 0 auto;
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }
+
+        .rsvp {
+            display: inline-block;
+            margin-top: 32px;
+            padding: 16px 44px;
+            border-radius: 40px;
+            background: #f2c66d;
+            color: #1d1640;
+            font-size: 1.15rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .rsvp:hover { background: #ffdc93; }
+        .rsvp:focus-visible { outline: 3px solid #ff6f91; outline-offset: 4px; }
+    </style>
+</head>
+<body>
+    <main>
+        <div class="clock" aria-hidden="true">
+            <span class="hand hour"></span>
+            <span class="hand minute"></span>
+        </div>
+
+        <p>@ViewBag.Greeting, you're invited to our</p>
+        <h1>New Year's Eve party</h1>
+        <p>Join us on 31 December and count down to midnight together. Let us know if you can make it.</p>
+
+        <a class="rsvp" asp-action="RsvpForm">RSVP now</a>
+    </main>
+</body>
+</html>
